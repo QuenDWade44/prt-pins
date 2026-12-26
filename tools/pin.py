@@ -98,18 +98,13 @@ def paste_with_shadow(canvas, obj, xy, angle, shadow_off=(10, 16), blur=18, alph
 
 
 def logo(d, x, y):
-    f1 = font("DMSerifDisplay-Regular.ttf", 30)
-    f2 = font("Poppins-ExtraBold.ttf", 34)
-    cx = x + 98
-    draw_spaced(d, cx, y, "PSYCH", f1, 2, TEAL)
-    # red pill
-    d.rounded_rectangle(((x + 8) * S, (y + 40) * S, (x + 188) * S, (y + 86) * S), 14 * S, fill=RED)
-    draw_spaced(d, cx, y + 39, "REPORT", f2, 1, (255, 255, 255))
-    draw_spaced(d, cx, y + 88, "TEMPLATES", f1, 1, TEAL)
-    # check badge
-    bx, by, r = x + 190, y + 40, 14
-    d.ellipse(((bx - r) * S, (by - r) * S, (bx + r) * S, (by + r) * S), fill=BADGE, outline=(255, 255, 255), width=3 * S)
-    d.line([((bx - 6) * S, by * S), ((bx - 1) * S, (by + 5) * S), ((bx + 7) * S, (by - 5) * S)], fill=(255, 255, 255), width=4 * S, joint="curve")
+    """School Template Mart wordmark, top-left."""
+    f1 = font("Anton-Regular.ttf", 34)
+    f2 = font("Poppins-ExtraBold.ttf", 30)
+    cx = x + 105
+    draw_spaced(d, cx, y, "SCHOOL TEMPLATE", f1, 1, DARK)
+    d.rounded_rectangle(((cx - 62) * S, (y + 50) * S, (cx + 62) * S, (y + 92) * S), 12 * S, fill=RED)
+    draw_spaced(d, cx, y + 51, "MART", f2, 5, (255, 255, 255))
 
 
 def arrow(d):
@@ -226,7 +221,7 @@ def render(spec, page1, page2, out, yoff2=0.0):
     d.line([(ax0, cy), (ax1 - 6 * S, cy)], fill=(255, 255, 255), width=8 * S)
     d.polygon([(ax1 + 2 * S, cy), (ax1 - 16 * S, cy - 16 * S), (ax1 - 16 * S, cy + 16 * S)], fill=(255, 255, 255))
 
-    draw_spaced(d, 500, 1440, "PSYCH REPORT TEMPLATES", font("Poppins-Bold.ttf", 24), 6, DARK)
+    draw_spaced(d, 500, 1440, spec.get("footer", "SCHOOL TEMPLATE MART"), font("Poppins-Bold.ttf", 24), 6, DARK)
 
     im = im.convert("RGB").resize((1000, 1500), Image.LANCZOS)
     im.save(out, quality=92)
